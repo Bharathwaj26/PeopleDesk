@@ -1,0 +1,367 @@
+.login-page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow--blue {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  right: 12%;
+  background: rgba(236, 72, 153, 0.25);
+}
+
+.bg-glow--lime {
+  width: 380px;
+  height: 380px;
+  bottom: -100px;
+  left: 8%;
+  background: rgba(244, 114, 182, 0.16);
+}
+
+.login-navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.9rem 2rem 0;
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: #f472b6;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lang-select {
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.25rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-tab:hover {
+  color: #ffffff;
+}
+
+.nav-tab--active {
+  color: #ffffff;
+  border-bottom-color: #ec4899;
+}
+
+.login-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero-ring--outer {
+  inset: 0;
+  border: 2px solid rgba(9, 62, 120, 0.85);
+  box-shadow: 0 0 50px rgba(9, 62, 120, 0.6), inset 0 0 40px rgba(132, 204, 22, 0.2);
+}
+
+.hero-ring--inner {
+  inset: 28px;
+  border: 2px dashed rgba(132, 204, 22, 0.65);
+}
+
+.hero-core {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #093e78, #0b0b0c 75%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.hero-badge {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #84cc16;
+}
+
+.hero-caption {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  letter-spacing: 0.04em;
+}
+
+.glass-card {
+  width: 100%;
+  max-width: 280px;
+  background: rgba(236, 72, 153, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  border-radius: 16px;
+  padding: 1.2rem 1.15rem;
+  box-shadow: 0 20px 50px rgba(236, 72, 153, 0.16);
+}
+
+.glass-header {
+  text-align: center;
+  margin-bottom: 0.9rem;
+}
+
+.glass-header h1,
+.glass-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.login-error {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #fecaca;
+  font-size: 0.85rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.glass-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.glass-input {
+  width: 100%;
+  padding: 0.62rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #e2e8f0;
+  color: #0b0b0c;
+  font-size: 0.85rem;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.glass-input::placeholder {
+  color: #475569;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.35);
+}
+
+.glass-input--password {
+  padding-right: 4rem;
+}
+
+.eye-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  color: #be185d;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.forgot-row {
+  text-align: right;
+  margin-top: -0.25rem;
+}
+
+.forgot-link {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.forgot-link:hover {
+  color: #f472b6;
+  text-decoration: underline;
+}
+
+.signin-btn {
+  margin-top: 0.15rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.signin-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.signin-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.signin-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.95rem 0 0.75rem;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.social-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.social-btn {
+  padding: 0.45rem;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  color: #db2777;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.social-btn:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+
+.signup-prompt {
+  margin: 0.95rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.signup-prompt a {
+  color: #f472b6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.signup-prompt a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .login-navbar {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .login-main {
+    flex-direction: column;
+    padding: 1rem 1.5rem 2.5rem;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+}
